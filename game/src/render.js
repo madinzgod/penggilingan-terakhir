@@ -25,6 +25,17 @@ export function renderRoom(state, onHotspot) {
   $('nav-right').style.visibility = state.room < ROOMS.length - 1 ? 'visible' : 'hidden';
   renderInventory(state);
   renderClueCard(state);
+  renderLockChain(state);
+}
+export function renderLockChain(state) {
+  const locks = [
+    ['\u{1F512} Tool box', state.oilBoxOpen],
+    ['\u2696 Scale drawer', state.scaleBalanced],
+    ['\u{1F522} Combination', state.combinationOpen],
+    ['\u{1F511} Iron keyhole', state.escaped],
+  ];
+  $('lock-chain').innerHTML = locks.map(([name, open]) =>
+    `<div class="lock-chip ${open ? 'open' : ''}">${open ? '\u2713' : '\u00b7'} ${name}</div>`).join('');
 }
 export function renderInventory(state) {
   const box = $('inventory-items');

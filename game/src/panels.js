@@ -53,6 +53,7 @@ export function showFlywheelPanel(state, refresh) {
       <p>${state.gearInstalled ? 'The iron gear sits in its socket.' : 'The gear socket gapes empty.'}
       ${state.flywheelOiled ? 'The axle gleams with oil.' : 'The axle is dry and would seize.'}
       ${state.tagsRead ? 'The tags read: right, right, left, right, left.' : 'Five tags hang by the door, unread.'}</p>
+      <div id="flywheel-wheel">\u2733</div>
       <div id="seq-dots">${dots}</div>
       <div class="turn-row">
         <button class="turn-button" data-turn="L">&#8634; Turn left</button>
