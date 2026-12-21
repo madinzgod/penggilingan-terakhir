@@ -24,7 +24,7 @@ export function showScalePanel(state, refresh) {
     const verdict = scaleVerdict(state.sacksOnScale);
     const tilt = scaleBeamTilt(state.sacksOnScale);
     const buttons = SACKS.map((s) =>
-      `<button class="sack ${state.sacksOnScale.includes(s.id) ? 'on' : ''}" data-sack="${s.id}">${s.name}<br>${s.kg} kg</button>`).join('');
+      `<button class="sack ${state.sacksOnScale.includes(s.id) ? 'on' : ''}" data-sack="${s.id}">\u{1F33E} ${s.name}<br>${s.kg} kg</button>`).join('');
     const panel = openPanel(`<h2>The brass scale</h2>
       <p>The drawer under the scale springs open only when the pans balance at exactly
       <strong>${SCALE_TARGET_KG} kg</strong>. Click sacks to load or unload the left pan.</p>
@@ -55,6 +55,9 @@ export function showFlywheelPanel(state, refresh) {
       ${state.flywheelOiled ? 'The axle gleams with oil.' : 'The axle is dry and would seize.'}
       ${state.tagsRead ? 'The tags read: right, right, left, right, left.' : 'Five tags hang by the door, unread.'}</p>
       <div id="flywheel-wheel">\u2733</div>
+      <div style="height:14px;background:#191008;border:2px solid #c99b4a;border-radius:8px;overflow:hidden;margin:10px 20px">
+        <div style="height:100%;width:${state.sequenceStep * 20}%;background:linear-gradient(90deg,#e0483a,#ffd98a);transition:width .4s"></div>
+      </div>
       <div id="seq-dots">${dots}</div>
       <div class="turn-row">
         <button class="turn-button" data-turn="L">&#8634; Turn left</button>
@@ -93,6 +96,8 @@ export function showCombinationPanel(state, refresh, onOpen) {
       <p>Four brass dials. The tally board counted the harvests; the door remembers
       first to last. Dial the four digits.</p>
       <div class="dial-row">${dials}</div>
+      <p style="text-align:center;font-size:22px;letter-spacing:5px;color:#fff3d6">${TALLY_GROUPS.map((g) => g.marks).join('&nbsp;&nbsp;')}</p>
+      <p style="text-align:center;font-size:14px;color:#e8cfa0">count the marks, first harvest to last</p>
       <p style="text-align:center">${state.combinationOpen ? 'The shackle hangs open.' : 'The shackle holds fast.'}</p>`);
     panel.querySelectorAll('[data-dial]').forEach((btn) => btn.addEventListener('click', () => {
       state.dial = dialStep(state.dial, Number(btn.dataset.dial), Number(btn.dataset.delta));
