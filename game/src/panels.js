@@ -29,6 +29,7 @@ export function showScalePanel(state, refresh) {
       <p>The drawer under the scale springs open only when the pans balance at exactly
       <strong>${SCALE_TARGET_KG} kg</strong>. Click sacks to load or unload the left pan.</p>
       <div id="scale-beam" style="transform: rotate(${tilt}deg)"></div>
+      <div class="scale-pans"><span>\u{1F35A} ${total} kg</span><span>\u2696 ${SCALE_TARGET_KG} kg</span></div>
       <p style="text-align:center;font-size:24px">${total} kg ${verdict === 'balanced' ? '— balanced true!' : verdict === 'light' ? '— too light' : '— too heavy'}</p>
       <div class="sack-row">${buttons}</div>`);
     panel.querySelectorAll('[data-sack]').forEach((btn) => btn.addEventListener('click', () => {

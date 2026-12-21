@@ -7,6 +7,7 @@ import { closePanel, openPanel, renderRoom, say, tickClock } from './render.js';
 import { showCombinationPanel, showFlywheelPanel, showLedgerPanel, showScalePanel, showTallyPanel } from './panels.js';
 import { applyShotState } from './shots.js';
 import { playClick, playCreak, playEscape, playJam, playPickup, playUnlock } from './audio.js';
+import { startAmbient } from './ambient.js';
 
 const state = createState();
 const shotPanel = applyShotState(state, new URLSearchParams(location.search).get('shot'));
@@ -132,6 +133,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+startAmbient(document.getElementById('ambient'));
 refresh();
 say(shotPanel ? nextObjective(state) : `${ROOMS[0].intro} ${nextObjective(state)}`);
 if (shotPanel === 'combination') showCombinationPanel(state, refresh, refresh);

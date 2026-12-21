@@ -27,7 +27,7 @@ export const ROOMS = [
     id: 'mesin', art: 'assets/room1.jpg', name: 'Ruang Mesin — the machine room',
     intro: 'Dusk. The miller has locked up and gone. The tally board, the ledger and a brass key catch the last light.',
     hotspots: [
-      { action: 'tally', x: 70, y: 58, label: 'Tally board — a clue in plain sight' },
+      { action: 'tally', x: 70, y: 58, label: 'Tally board clue' },
       { action: 'ledger', x: 65, y: 79, label: 'Ledger and brass key' },
       { action: 'tags', x: 61, y: 90, label: 'Wooden tags 1 to 5' },
       { action: 'oilBox', x: 25, y: 87, label: 'Locked tool box' },
@@ -38,7 +38,7 @@ export const ROOMS = [
     id: 'timbangan', art: 'assets/room2.jpg', name: 'Ruang Timbangan — the weighing room',
     intro: 'The great brass scale. Its drawer only springs open when the pans balance true.',
     hotspots: [
-      { action: 'scale', x: 50, y: 48, label: 'Brass scale — balance 47 kg' },
+      { action: 'scale', x: 50, y: 48, label: 'Brass scale 47 kg' },
       { action: 'sacks', x: 16, y: 64, label: 'Grain sacks' },
       { action: 'scaleDrawer', x: 47, y: 82, label: 'Scale drawer' },
       { action: 'tally', x: 79, y: 54, label: 'Tally board' },
@@ -58,7 +58,7 @@ export const ROOMS = [
     id: 'pintu', art: 'assets/room4.jpg', name: 'Pintu Belakang — the back door',
     intro: 'Terraced fields glow through the gap. Two locks remain: a combination padlock and an iron keyhole.',
     hotspots: [
-      { action: 'combination', x: 65, y: 39, label: 'Combination padlock — dial the code' },
+      { action: 'combination', x: 65, y: 39, label: 'Combination dial' },
       { action: 'keyhole', x: 68, y: 59, label: 'Iron keyhole' },
       { action: 'chest', x: 8, y: 78, label: 'Old chest' },
     ],

@@ -26,6 +26,8 @@ export function renderRoom(state, onHotspot) {
   renderInventory(state);
   renderClueCard(state);
   renderLockChain(state);
+  $('room-dots').innerHTML = ROOMS.map((_, i) =>
+    `<div class="room-dot ${i === state.room ? 'here' : ''}"></div>`).join('');
 }
 export function renderLockChain(state) {
   const locks = [
