@@ -135,7 +135,7 @@ document.addEventListener('keydown', (event) => {
 
 startAmbient(document.getElementById('ambient'));
 refresh();
-say(shotPanel ? nextObjective(state) : `${ROOMS[0].intro} ${nextObjective(state)}`);
+say(shotPanel ? ROOMS[state.room].intro : `${ROOMS[0].intro} ${nextObjective(state)}`);
 if (shotPanel === 'combination') showCombinationPanel(state, refresh, refresh);
 if (shotPanel === 'tally') showTallyPanel(state, refresh);
 if (shotPanel === 'scale') showScalePanel(state, refresh);
