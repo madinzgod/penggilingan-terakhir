@@ -16,6 +16,8 @@
   .room-dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #ffd98a; background: rgba(35,22,9,.8); }
   .room-dot.here { background: #ffd98a; box-shadow: 0 0 12px #ffd98a; }
   .scale-pans { display: flex; justify-content: space-between; font-size: 40px; margin: 0 26px; color: #ffd98a; }
+  #objective { position: absolute; top: 128px; left: 50%; transform: translateX(-50%); z-index: 4; background: rgba(35,22,9,.88); border: 1.5px solid #ffd98a; border-radius: 12px; padding: 7px 18px; font-size: 17px; font-style: italic; white-space: nowrap; }
+  #objective b { color: #ffd98a; font-style: normal; letter-spacing: 2px; font-size: 13px; }
   #topbar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: linear-gradient(rgba(20,12,5,.88), transparent); }
   #game-title { font-size: 30px; letter-spacing: 2px; color: #ffd98a; text-shadow: 0 2px 8px #000; }
   #game-title small { display: block; font-size: 13px; letter-spacing: 4px; color: #e8cfa0; }
@@ -81,6 +83,7 @@
   <div id="clue-card"><h3>CLUE IN PLAIN SIGHT — TALLY BOARD</h3><div class="marks" id="clue-marks"></div></div>
   <div id="lock-chain"></div>
   <div id="room-dots"></div>
+  <div id="objective"></div>
   <div id="hotspots"></div>
   <button class="nav-arrow" id="nav-left" aria-label="Previous room">&#8249;</button>
   <button class="nav-arrow" id="nav-right" aria-label="Next room">&#8250;</button>

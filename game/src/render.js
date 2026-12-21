@@ -2,6 +2,7 @@
 import { ITEMS, ROOMS, TALLY_GROUPS } from './config.js';
 import { elapsedSeconds, formatClock } from './state.js';
 import { hintUnlocked } from './hints.js';
+import { nextObjective } from './puzzles.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -28,6 +29,7 @@ export function renderRoom(state, onHotspot) {
   renderLockChain(state);
   $('room-dots').innerHTML = ROOMS.map((_, i) =>
     `<div class="room-dot ${i === state.room ? 'here' : ''}"></div>`).join('');
+  $('objective').innerHTML = `<b>NEXT&nbsp;</b> ${nextObjective(state)}`;
 }
 export function renderLockChain(state) {
   const locks = [
